@@ -387,9 +387,9 @@ def main():
     cfg = json.loads((ROOT / "data" / "profile.json").read_text(encoding="utf-8"))
     gh = load_github()
     OUT.mkdir(exist_ok=True)
-    files = {"hero.svg": hero(cfg), "activity.svg": activity(gh), "graph.svg": graph(gh)}
+    files = {"hero-current.svg": hero(cfg), "activity.svg": activity(gh), "graph.svg": graph(gh)}
     for i, t in enumerate(cfg["tiles"]):
-        files[f'tile-{t["slug"]}.svg'] = tile(t, i, gh)
+        files[f'tile-{t["slug"]}{"-current" if t["slug"] == "build" else ""}.svg'] = tile(t, i, gh)
     for i, r in enumerate(cfg["repos"]):
         files[f'repo-{r["slug"]}.svg'] = repo(r, i)
     for name, content in files.items():
