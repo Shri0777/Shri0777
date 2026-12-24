@@ -1,4 +1,4 @@
-<img src="./cards/hero.svg" alt="Shri Menakshi Sundaram V. Freelancing as Zettaco, open to internships. CSBS student at KGiSL building Django backends, Flutter apps and Next.js sites." width="100%" />
+<img src="./cards/hero.svg" alt="Shri Menakshi Sundaram V. Open to software engineering &amp; cloud internships. CSBS student at KGiSL focused on Java backend engineering, cloud and DevOps." width="100%" />
 
 <a href="https://github.com/Shri0777?tab=repositories"><img src="./cards/tile-build.svg" alt="Build: public repositories" width="32.5%" /></a>
 <a href="https://www.linkedin.com/in/shri-menakshi-sundaram-v-747935314"><img src="./cards/tile-work.svg" alt="Work: Zettaco, freelance studio" width="32.5%" /></a>

@@ -163,7 +163,7 @@ def hero(cfg):
              + text(x0 + 20, sy, cfg["status"], "sans-medium", 16, INK) + "</g>")
     for i, line in enumerate(wrap(cfg["blurb"], "sans", 14.5, text_w)):
         b.append(f'<g {anim("fade", .7, 1.5 + i*.12)}>' + text(x0, sy + 34 + i * 23, line, "sans", 14.5, INK2) + "</g>")
-    b.append(f'<g {anim("fade", .8, 1.9)}>' + text(x0, H - 46, "  ·  ".join(cfg["stack"]).upper(), "mono", 10.5, MUTED, spacing=1.6) + "</g>")
+    b.append(f'<g {anim("fade", .8, 1.9)}>' + text(x0, H - 46, " · ".join(cfg["stack"]).upper(), "mono", 10.5, MUTED, spacing=1.6) + "</g>")
 
     if rows:
         lh = 4.15

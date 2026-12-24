@@ -6,14 +6,16 @@
     "Shri Menakshi",
     "Sundaram V."
   ],
-  "status": "Freelancing as Zettaco, open to internships",
-  "blurb": "Computer Science and Business Systems student at KGiSL, building Django backends, Flutter apps and Next.js sites.",
+  "status": "Open to software engineering & cloud internships",
+  "blurb": "Computer Science and Business Systems student at KGiSL, focused on Java backend engineering, cloud and DevOps.",
   "stack": [
-    "Python",
-    "Django",
-    "Flutter",
-    "Next.js",
-    "Firebase"
+    "Java",
+    "SQL",
+    "PostgreSQL",
+    "Linux",
+    "Git",
+    "Docker",
+    "AWS"
   ],
   "tiles": [
     {
@@ -22,7 +24,7 @@
       "accent": "blue",
       "value_from": "repos",
       "label": "public repositories",
-      "caption": "Django backends, machine learning projects and Next.js sites.",
+      "caption": "Backend projects, Java problem solving and web applications.",
       "href": "https://github.com/Shri0777?tab=repositories"
     },
     {
