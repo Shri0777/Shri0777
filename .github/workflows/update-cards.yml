@@ -2,13 +2,18 @@ name: Update profile cards
 
 on:
   schedule:
-    - cron: "17 0 * * *" # every day, about 05:47 IST
+    - cron: "17 * * * *" # hourly, at minute 47 IST
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - data/profile.json
       - scripts/**
+      - .github/workflows/update-cards.yml
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -35,6 +40,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data cards
+          git add data cards README.md
           git diff --staged --quiet || git commit -m "chore: refresh profile cards"
           git push

@@ -14,6 +14,8 @@ keyframes plus SMIL for the name shine and the count-ups.
 """
 import base64
 import datetime as dt
+import hashlib
+import re
 import json
 import os
 import pathlib
@@ -387,13 +389,31 @@ def main():
     cfg = json.loads((ROOT / "data" / "profile.json").read_text(encoding="utf-8"))
     gh = load_github()
     OUT.mkdir(exist_ok=True)
-    files = {"hero-current.svg": hero(cfg), "activity.svg": activity(gh), "graph.svg": graph(gh)}
+    files = {"hero-current.svg": hero(cfg)}
+    readme_path = ROOT / "README.md"
+    readme = readme_path.read_text(encoding="utf-8")
+    previous_cards = []
+    # Use a content-addressed path so GitHub's image cache cannot show a stale count.
+    for kind, content in (("activity", activity(gh)), ("graph", graph(gh))):
+        digest = hashlib.sha256(content.encode("utf-8")).hexdigest()[:12]
+        filename = f"{kind}-{digest}.svg"
+        files[filename] = content
+        pattern = rf'(?<=src="\./cards/){kind}(?:-[0-9a-f]{{12}})?\.svg(?=")'
+        old_paths = re.findall(pattern, readme)
+        readme, n = re.subn(pattern, filename, readme)
+        if n != 1:
+            raise ValueError(f"Expected one README image for {kind}; got {n}")
+        previous_cards.extend(p for p in old_paths if p != filename)
     for i, t in enumerate(cfg["tiles"]):
         files[f'tile-{t["slug"]}{"-current" if t["slug"] == "build" else ""}.svg'] = tile(t, i, gh)
     for i, r in enumerate(cfg["repos"]):
         files[f'repo-{r["slug"]}.svg'] = repo(r, i)
     for name, content in files.items():
         (OUT / name).write_text(content, encoding="utf-8")
+    # Update references only after the newly rendered images exist.
+    readme_path.write_text(readme, encoding="utf-8")
+    for filename in previous_cards:
+        (OUT / filename).unlink(missing_ok=True)
     print(f"wrote {len(files)} cards (static={STATIC}, github data={'yes' if gh else 'not yet'})")
 
 

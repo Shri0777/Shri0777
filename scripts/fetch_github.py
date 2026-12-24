@@ -60,5 +60,12 @@ out = {
         for wk in cal["weeks"]
     ],
 }
-(ROOT / "data" / "github.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+# Avoid a commit just because the job ran at a different time.
+path = ROOT / "data" / "github.json"
+try:
+    previous = json.loads(path.read_text(encoding="utf-8"))
+except (FileNotFoundError, json.JSONDecodeError):
+    previous = {}
+if {k: v for k, v in previous.items() if k != "generated"} != {k: v for k, v in out.items() if k != "generated"}:
+    path.write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
 print(f"{out['total']} contributions, {out['repos']} public repos")
