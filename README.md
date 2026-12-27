@@ -6,7 +6,7 @@
 
 <img src="./cards/activity-776216f418c9.svg" alt="Contribution activity over the last 12 months" width="100%" />
 
-<img src="./cards/graph-d3746fe5405f.svg" alt="GitHub contribution graph for the last year" width="100%" />
+<img src="./cards/graph-bf6d5355a68d.svg" alt="GitHub contribution graph for the last year" width="100%" />
 
 <a href="https://github.com/Shri0777/AI-Content-Automater"><img src="./cards/repo-ai-content-automater.svg" alt="AI Content Automater: Runs a social media account on a schedule: finds news, writes posts with your chosen AI and publishes after review." width="49%" /></a>
 <a href="https://github.com/Shri0777/AI-RESUME-SCREENER"><img src="./cards/repo-ai-resume-screener.svg" alt="AI Resume Screener: Ranks PDF resumes against a job description using TF-IDF, semantic embeddings and skill matching." width="49%" /></a>
